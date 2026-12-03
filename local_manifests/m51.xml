@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="github-raw" fetch="https://github.com" />
+
+    <!-- Device & Vendor Trees (Samsung Galaxy M51 / a71-common) -->
+    <project path="device/samsung/a71-common" name="RedlineX-Devs/android_device_samsung_a71-common" remote="github-raw" revision="16.0" />
+    <project path="vendor/samsung/a71-common" name="RedlineX-Devs/proprietary_vendor_samsung_a71-common" remote="github-raw" revision="16.0" />
+    <project path="vendor/samsung/m51" name="RedlineX-Devs/proprietary_vendor_samsung_m51" remote="github-raw" revision="16.0" />
+
+    <!-- Kernel: LostPrime Linux 4.14 + BPF 5.4 backport -->
+    <project path="kernel/samsung/a71" name="kurtnettle/android_kernel_samsung_sm7150" remote="github-raw" revision="sixteen" />
+
+    <!-- Samsung Hardware HALs -->
+    <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" remote="github-raw" revision="lineage-24.0" />
+</manifest>
