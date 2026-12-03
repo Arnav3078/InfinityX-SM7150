@@ -785,6 +785,16 @@ def adapt_rmnetctl_bp(aosp_root: Path) -> None:
         print(f"Fixed bool select branch in {bp}")
 
 
+def adapt_vintf_target_level(manifest_xml: Path) -> None:
+    """Bump VINTF target-level from 6 to 7 when compatibility_matrix.6.xml is absent."""
+    if not manifest_xml.exists():
+        return
+    text = manifest_xml.read_text(encoding="utf-8")
+    if 'target-level="6"' in text:
+        manifest_xml.write_text(text.replace('target-level="6"', 'target-level="7"', 1), encoding="utf-8", newline="\n")
+        print(f"Bumped target-level 6 -> 7 in {manifest_xml}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("aosp_root", type=Path, help="Path to synced AOSP/PenguinOS root")
@@ -804,6 +814,7 @@ def main() -> int:
     adapt_hw_samsung_camera(args.aosp_root)
     adapt_deprecated_ota(args.aosp_root)
     adapt_rmnetctl_bp(args.aosp_root)
+    adapt_vintf_target_level(common_dir / "manifest.xml")
     ensure_barista_beans(args.aosp_root)
     return 0
 
