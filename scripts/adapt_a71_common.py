@@ -770,6 +770,19 @@ def adapt_deprecated_ota(aosp_root: Path) -> None:
             print(f"Disabled auto recovery overwrite trigger in {flash_rc}")
 
 
+def adapt_rmnetctl_bp(aosp_root: Path) -> None:
+    """Fix bool select branch type in vendor/qcom/opensource/dataservices/rmnetctl/Android.bp."""
+    bp = aosp_root / "vendor" / "qcom" / "opensource" / "dataservices" / "rmnetctl" / "Android.bp"
+    if not bp.exists():
+        return
+    text = bp.read_text(encoding="utf-8")
+    old = '"true": ["-DUSE_OLD_RMNET_DATA"],'
+    new = 'true: ["-DUSE_OLD_RMNET_DATA"],'
+    if old in text:
+        bp.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
+        print(f"Fixed bool select branch in {bp}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("aosp_root", type=Path, help="Path to synced AOSP/PenguinOS root")
@@ -788,6 +801,7 @@ def main() -> int:
     adapt_soong_namespaces(args.aosp_root)
     adapt_hw_samsung_camera(args.aosp_root)
     adapt_deprecated_ota(args.aosp_root)
+    adapt_rmnetctl_bp(args.aosp_root)
     ensure_barista_beans(args.aosp_root)
     return 0
 
