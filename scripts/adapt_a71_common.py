@@ -534,27 +534,10 @@ def adapt_qcom_caf_common(aosp_root: Path) -> None:
         bp_path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8", newline="\n")
         print(f"Rewrote {bp_path} without Lineage generated_kernel_header_defaults or duplicate modules")
 
-    # Remove sub-modules duplicated by device/qcom/vendor-common and vendor/qcom/*
-    for sub in ("fwk-detect", "memtrack", "nqnfcinfo"):
-        sub_bp = qcom_caf_common / sub / "Android.bp"
-        if sub_bp.exists():
-            sub_bp.unlink()
-            print(f"Removed duplicate {sub_bp}")
-
 
 def adapt_soong_namespaces(aosp_root: Path) -> None:
     """Remove absent or global-namespace imports from LineageOS Android.bp files."""
     bp_import_removals: dict[Path, tuple[str, ...]] = {
-        aosp_root / "vendor" / "samsung" / "m51" / "Android.bp": (
-            "vendor/qcom/opensource/commonsys/display",
-            "vendor/qcom/opensource/commonsys-intf/display",
-        ),
-        aosp_root / "vendor" / "samsung" / "a71-common" / "Android.bp": (
-            "hardware/qcom-caf/wlan",
-            "vendor/qcom/opensource/dataservices",
-            "vendor/qcom/opensource/commonsys/display",
-            "vendor/qcom/opensource/commonsys-intf/display",
-        ),
         aosp_root / "hardware" / "samsung" / "Android.bp": (
             "hardware/google/pixel/usb",
         ),
