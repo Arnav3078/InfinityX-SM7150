@@ -17,5 +17,5 @@
 
   <!-- Vendor Blobs (Common + M51 Specific) -->
   <project path="vendor/samsung/a71-common" name="proprietary_vendor_samsung_a71-common" remote="themuppets" revision="lineage-23.2" clone-depth="1" />
-  <project path="vendor/samsung/m51" name="android_vendor_samsung_m51" remote="a71-devs" revision="lineage-23.0" clone-depth="1" />
+  <project path="vendor/samsung/m51" name="android_vendor_samsung_m51" remote="a71devs" revision="lineage-23.0" clone-depth="1" />
 </manifest>
