@@ -475,6 +475,21 @@ def adapt_qcom_caf_common(aosp_root: Path) -> None:
     if not qcom_caf_common.is_dir():
         return
 
+    os_pickup_qssi = qcom_caf_common / "os_pickup_qssi.bp"
+    if os_pickup_qssi.exists():
+        qssi_text = os_pickup_qssi.read_text(encoding="utf-8")
+        if "vendor/qcom/opensource/commonsys-intf/display" not in qssi_text and '"vendor/qcom/opensource/display",' in qssi_text:
+            os_pickup_qssi.write_text(
+                qssi_text.replace(
+                    '"vendor/qcom/opensource/display",\n',
+                    '"vendor/qcom/opensource/display",\n        "vendor/qcom/opensource/commonsys-intf/display",\n',
+                    1,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+            print(f"Added commonsys-intf/display import to {os_pickup_qssi}")
+
     # Provide non-colliding alias header libs backed by kernel/samsung/a71's qti_kernel_headers
     # and keep qtiaudio config defaults; drop rfs_*/mountpoint/prebuilt_hidl/qti_kernel_headers.
     bp_path = qcom_caf_common / "Android.bp"
