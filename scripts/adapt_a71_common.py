@@ -555,12 +555,6 @@ def adapt_soong_namespaces(aosp_root: Path) -> None:
             "vendor/qcom/opensource/commonsys/display",
             "vendor/qcom/opensource/commonsys-intf/display",
         ),
-        aosp_root / "hardware" / "qcom-caf" / "sm8150" / "Android.bp": (
-            "vendor/qcom/opensource/commonsys-intf/display",
-        ),
-        aosp_root / "vendor" / "qcom" / "opensource" / "display" / "Android.bp": (
-            "vendor/qcom/opensource/commonsys-intf/display",
-        ),
         aosp_root / "hardware" / "samsung" / "Android.bp": (
             "hardware/google/pixel/usb",
         ),
