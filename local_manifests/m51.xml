@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-    <remote name="github-raw" fetch="https://github.com" />
+  <remove-project name="platform/hardware/samsung/nfc" />
 
-    <!-- Device & Vendor Trees (Samsung Galaxy M51 / a71-common) -->
-    <project path="device/samsung/a71-common" name="RedlineX-Devs/android_device_samsung_a71-common" remote="github-raw" revision="16.0" />
-    <project path="vendor/samsung/a71-common" name="RedlineX-Devs/proprietary_vendor_samsung_a71-common" remote="github-raw" revision="16.0" />
-    <project path="vendor/samsung/m51" name="RedlineX-Devs/proprietary_vendor_samsung_m51" remote="github-raw" revision="16.0" />
+  <remote name="themuppets" fetch="https://github.com/TheMuppets" />
+  <remote name="lineage" fetch="https://github.com/LineageOS" />
+  <remote name="a71devs" fetch="https://github.com/a71-devs" />
+  <remote name="kurtnettle" fetch="https://github.com/kurtnettle" />
 
-    <!-- Kernel: LostPrime Linux 4.14 + BPF 5.4 backport -->
-    <project path="kernel/samsung/a71" name="kurtnettle/android_kernel_samsung_sm7150" remote="github-raw" revision="sixteen" />
+  <!-- Common SM7150 (SDM730) Device Tree & Latest LostPrime 4.14 Kernel (M51) -->
+  <project path="device/samsung/a71-common" name="android_device_samsung_a71-common" remote="lineage" revision="lineage-24.0" clone-depth="1" />
+  <project path="kernel/samsung/a71" name="android_kernel_samsung_sm7150" remote="kurtnettle" revision="sixteen" clone-depth="1" />
 
-    <!-- Samsung Hardware HALs -->
-    <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" remote="github-raw" revision="lineage-24.0" />
+  <!-- Samsung Hardware HALs & NFC -->
+  <project path="hardware/samsung" name="android_hardware_samsung" remote="lineage" revision="lineage-24.0" clone-depth="1" />
+  <project path="hardware/samsung/nfc" name="android_hardware_samsung_nfc" remote="lineage" revision="lineage-23.2" clone-depth="1" />
+
+  <!-- Vendor Blobs (Common + M51 Specific) -->
+  <project path="vendor/samsung/a71-common" name="proprietary_vendor_samsung_a71-common" remote="themuppets" revision="lineage-23.2" clone-depth="1" />
+  <project path="vendor/samsung/m51" name="android_vendor_samsung_m51" remote="a71-devs" revision="lineage-23.0" clone-depth="1" />
 </manifest>
